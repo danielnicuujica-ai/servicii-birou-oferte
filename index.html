@@ -82,7 +82,18 @@
       position: absolute;
       color: var(--sketch-stroke);
     }
+.desen-mini {
+      width: 60px;
+      height: 60px;
+      opacity: 0.065;
+    }
 
+    .mini-1 { top: 14%; left: 3%; transform: rotate(-12deg); }
+    .mini-2 { top: 22%; right: 3%; transform: rotate(14deg); }
+    .mini-3 { top: 44%; left: 2.5%; transform: rotate(9deg); }
+    .mini-4 { top: 52%; right: 2.5%; transform: rotate(-15deg); }
+    .mini-5 { bottom: 22%; left: 4%; transform: rotate(-8deg); }
+    .mini-6 { bottom: 12%; right: 4%; transform: rotate(18deg); }
     .desen-masina {
       width: 190px;
       height: 190px;
@@ -486,7 +497,51 @@
       <circle cx="88" cy="64" r="5" />
       <path d="M22 82 L16 102 L104 102 L98 82" />
     </svg>
+<!-- 1. Creion -->
+    <svg class="desen-fundal desen-mini mini-1" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M82 18l20 20-58 58-24 4 4-24z" />
+      <line x1="72" y1="28" x2="92" y2="48" />
+    </svg>
 
+    <!-- 2. Plic / corespondență -->
+    <svg class="desen-fundal desen-mini mini-2" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="18" y="30" width="84" height="60" rx="6" />
+      <path d="M22 36l38 28 38-28" />
+    </svg>
+
+    <!-- 3. Foaie cu text -->
+    <svg class="desen-fundal desen-mini mini-3" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 18h38l18 18v66H32z" />
+      <path d="M70 18v18h18" />
+      <line x1="44" y1="54" x2="76" y2="54" />
+      <line x1="44" y1="68" x2="76" y2="68" />
+      <line x1="44" y1="82" x2="64" y2="82" />
+    </svg>
+
+    <!-- 4. Tabel / grilă -->
+    <svg class="desen-fundal desen-mini mini-4" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="20" y="24" width="80" height="72" rx="6" />
+      <line x1="20" y1="48" x2="100" y2="48" />
+      <line x1="20" y1="72" x2="100" y2="72" />
+      <line x1="52" y1="24" x2="52" y2="96" />
+    </svg>
+
+    <!-- 5. Agrafă de birou -->
+    <svg class="desen-fundal desen-mini mini-5" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M76 34L44 66a14 14 0 0 0 20 20l34-34a22 22 0 0 0-31-31L31 60a30 30 0 0 0 42 42l22-22" />
+    </svg>
+
+    <!-- 6. Calculator / bloc note -->
+    <svg class="desen-fundal desen-mini mini-6" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="28" y="18" width="64" height="84" rx="8" />
+      <line x1="42" y1="38" x2="78" y2="38" />
+      <circle cx="44" cy="58" r="3" />
+      <circle cx="60" cy="58" r="3" />
+      <circle cx="76" cy="58" r="3" />
+      <circle cx="44" cy="76" r="3" />
+      <circle cx="60" cy="76" r="3" />
+      <circle cx="76" cy="76" r="3" />
+    </svg>
     <!-- Creion -->
     <svg class="desen-fundal desen-creion" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M22 98 L42 92 L96 38 L82 24 L28 78 Z" />
