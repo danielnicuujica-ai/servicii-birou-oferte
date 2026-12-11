@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicii de Birou : Documente, Redactare, Evidenta & Servicii de Text !!!</title>
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --bg-grad: radial-gradient(circle at 12% 12%, #dbeafe 0%, transparent 42%),
+                 radial-gradient(circle at 88% 18%, #fef3c7 0%, transparent 40%),
+                 linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      --card: rgba(255, 255, 255, 0.96);
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --border: #cbd5e1;
+      --soft: #eff6ff;
+      --soft-border: #bfdbfe;
+      --badge-bg: #dbeafe;
+      --badge-ink: #1e3a8a;
+      --sketch-stroke: rgba(30, 58, 138, 0.06);
+    }
+
+    body[data-tema="smarald"] {
+      --bg: #ecfdf5;
+      --bg-grad: radial-gradient(circle at 10% 14%, #a7f3d0 0%, transparent 42%),
+                 radial-gradient(circle at 90% 15%, #e0f2fe 0%, transparent 40%),
+                 linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --border: #99f6e4;
+      --soft: #f0fdfa;
+      --soft-border: #5eead4;
+      --badge-bg: #ccfbf1;
+      --badge-ink: #115e59;
+      --sketch-stroke: rgba(17, 94, 89, 0.07);
+    }
+
+    body[data-tema="ambra"] {
+      --bg: #fffbeb;
+      --bg-grad: radial-gradient(circle at 12% 10%, #fde68a 0%, transparent 42%),
+                 radial-gradient(circle at 88% 20%, #ffedd5 0%, transparent 40%),
+                 linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      --primary: #b45309;
+      --primary-dark: #92400e;
+      --border: #fcd34d;
+      --soft: #fefce8;
+      --soft-border: #fde047;
+      --badge-bg: #fef3c7;
+      --badge-ink: #92400e;
+      --sketch-stroke: rgba(146, 64, 14, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Desene discrete de fundal: mașină de scris, creion, documente */
+    .fundal-desene {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .desen-fundal {
+      position: absolute;
+      color: var(--sketch-stroke);
+    }
+
+    .desen-masina {
+      width: 190px;
+      height: 190px;
+      top: 8%;
+      right: -24px;
+      transform: rotate(12deg);
+    }
+
+    .desen-creion {
+      width: 150px;
+      height: 150px;
+      bottom: 12%;
+      left: -18px;
+      transform: rotate(-18deg);
+    }
+
+    .desen-document {
+      width: 165px;
+      height: 165px;
+      bottom: 8%;
+      right: 4%;
+      transform: rotate(8deg);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .banner-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .bara-optiuni {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 0 4px 2px;
+    }
+
+    .bara-eticheta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .teme-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tema-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .tema-pill.activa {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    /* Bară rapidă de distribuire și copiere imediat sub banner */
+    .bara-sus-actiuni {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .grup-butoane-sus {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .descriere-box {
+      background: var(--card);
+      border: 2px solid var(--soft-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .descriere-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .descriere-text {
+      margin: 0 0 14px;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .oferte-rezumat {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-oferta {
+      background: var(--soft);
+      border: 1px solid var(--soft-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .mini-oferta strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .mini-oferta span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow:
+        0 10px 24px rgba(15, 23, 42, 0.08),
+        0 2px 6px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .ajutor-mic {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--soft-border);
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 225px;
+      resize: vertical;
+      line-height: 1.55;
+      background: var(--soft);
+    }
+
+    .pachet {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pachet:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .pachet.activ {
+      border: 2px solid var(--primary);
+      background: var(--soft);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .pachet .titlu-p {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--badge-ink);
+      background: var(--badge-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .pachet .pret-p {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 6px 0;
+      color: var(--ink);
+    }
+
+    .pachet .desc-p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button,
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    button:active,
+    .btn-link:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: var(--soft);
+    }
+
+    .btn-share {
+      background: var(--soft);
+      color: var(--primary-dark);
+      border-color: var(--soft-border);
+      font-size: 0.84rem;
+      padding: 7px 12px;
+    }
+
+    .btn-share:hover {
+      border-color: var(--primary);
+    }
+
+    .nota {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .confidentialitate-card h2 {
+      margin-bottom: 10px;
+    }
+
+    .confidentialitate-lista {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .confidentialitate-lista li {
+      margin-bottom: 6px;
+    }
+
+    .confidentialitate-lista strong {
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <!-- Desene decorative discrete pe fundal -->
+  <div class="fundal-desene" aria-hidden="true">
+    <!-- Mașină de scris stilizată -->
+    <svg class="desen-fundal desen-masina" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="28" y="16" width="64" height="32" rx="4" />
+      <line x1="38" y1="26" x2="82" y2="26" />
+      <line x1="38" y1="35" x2="70" y2="35" />
+      <rect x="14" y="48" width="92" height="34" rx="8" />
+      <circle cx="32" cy="64" r="5" />
+      <circle cx="46" cy="64" r="5" />
+      <circle cx="60" cy="64" r="5" />
+      <circle cx="74" cy="64" r="5" />
+      <circle cx="88" cy="64" r="5" />
+      <path d="M22 82 L16 102 L104 102 L98 82" />
+    </svg>
+
+    <!-- Creion -->
+    <svg class="desen-fundal desen-creion" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 98 L42 92 L96 38 L82 24 L28 78 Z" />
+      <line x1="74" y1="32" x2="88" y2="46" />
+      <path d="M22 98 L28 78 L42 92 Z" />
+    </svg>
+
+    <!-- Documente suprapuse -->
+    <svg class="desen-fundal desen-document" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 18 H72 L90 36 V94 H36 Z" />
+      <path d="M72 18 V36 H90" />
+      <line x1="48" y1="52" x2="78" y2="52" />
+      <line x1="48" y1="64" x2="78" y2="64" />
+      <line x1="48" y1="76" x2="66" y2="76" />
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <!-- BANNER + BARĂ RAPIDĂ SUB BANNER -->
+    <header class="banner-box">
+      <img
+        src="banner-servicii-birou-2026.jpg"
+        alt="Servicii de Birou : Documente, Redactare, Evidenta & Servicii de Text !!!"
+        class="banner-img"
+      />
+      <div class="bara-optiuni">
+        <span class="bara-eticheta">Servicii de Birou : Documente, Redactare, Evidenta & Servicii de Text !!!</span>
+        <div class="teme-bar" role="group" aria-label="Alege tema de culoare">
+          <button type="button" class="tema-pill activa" id="tema-atelier" onclick="schimbaTema('atelier')">Atelier</button>
+          <button type="button" class="tema-pill" id="tema-smarald" onclick="schimbaTema('smarald')">Smarald</button>
+          <button type="button" class="tema-pill" id="tema-ambra" onclick="schimbaTema('ambra')">Ambră</button>
+        </div>
+      </div>
+
+      <div class="bara-sus-actiuni" aria-label="Acțiuni rapide și distribuire">
+        <div class="grup-butoane-sus">
+          <button type="button" class="btn-primary" style="font-size: 0.84rem; padding: 7px 12px;" onclick="copiazaMesaj()">Copiază oferta</button>
+          <button type="button" class="btn-share" onclick="copiazaRezumat()">Rezumat scurt</button>
+        </div>
+        <div class="grup-butoane-sus">
+          <a id="link-whatsapp" class="btn-link btn-share" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a id="link-email" class="btn-link btn-share" href="#">E-mail</a>
+          <a id="link-facebook" class="btn-link btn-share" href="#" target="_blank" rel="noopener noreferrer" onclick="return verificaLinkPublic(event, 'Facebook')">Facebook</a>
+          <button type="button" class="btn-share" onclick="copiazaLinkPagina()">Copiază link pagină</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DESCRIERE CLARĂ SUB BANNER -->
+    <section class="descriere-box" aria-label="Ce găsești aici și ce oferte sunt">
+      <h2>Ce găsești aici și ce oferte sunt disponibile</h2>
+      <p class="descriere-text">
+        Aici găsești servicii clare de birou, redactare și evidență: punere pe curat de documente și tabele, scriere și aranjare de texte/anunțuri, ținere și organizare de evidențe/date, precum și transcriere audio/video. Poți alege între 3 variante de ofertă — <strong>Probă / Start</strong> (pentru prima colaborare), <strong>Standard</strong> (livrare completă și verificată) și <strong>Prioritar</strong> (livrare rapidă + structurare suplimentară) — și copiezi sau distribui imediat mesajul complet.
+      </p>
+
+      <div class="oferte-rezumat">
+        <div class="mini-oferta">
+          <strong>1. Documente & Evidență</strong>
+          <span>Punere pe curat acte, liste și tabele, organizare și verificare date.</span>
+        </div>
+        <div class="mini-oferta">
+          <strong>2. Redactare & Servicii de Text</strong>
+          <span>Texte clare, descrieri/anunțuri ordonate și transcrieri audio/video curate.</span>
+        </div>
+        <div class="mini-oferta">
+          <strong>3. Trei variante de ofertă</strong>
+          <span>Probă / Start (-20%), Standard și Prioritar (+30%), cu preț pe loc.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+        1. Configurează lucrarea
+      </h2>
+      <div class="grid-2">
+        <div>
+          <label for="tip-serviciu">Tip serviciu</label>
+          <select id="tip-serviciu" onchange="schimbaServiciu()">
+            <option value="transcriere">Transcriere & curățare audio/video</option>
+            <option value="documente">Punere pe curat documente & tabele</option>
+            <option value="texte">Redactare & aranjare texte / anunțuri</option>
+            <option value="admin">Evidență & introducere date</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="nume-client">Nume client / firmă (opțional)</label>
+          <input type="text" id="nume-client" placeholder="ex. Andrei / Studio Media" oninput="actualizeazaTot()" />
+        </div>
+
+        <div>
+          <label for="cantitate" id="label-cantitate">Durată audio / video (minute)</label>
+          <input type="number" id="cantitate" value="30" min="1" step="1" oninput="actualizeazaTot()" />
+          <span class="ajutor-mic" id="estimare-timp">Estimare orientativă de lucru: ~1,5–2,5 ore (în funcție de claritate).</span>
+        </div>
+
+        <div>
+          <label for="tarif-baza" id="label-tarif">Tarif standard (lei / minut)</label>
+          <input type="number" id="tarif-baza" value="2.5" min="0.1" step="0.1" oninput="actualizeazaTot()" />
+        </div>
+
+        <div>
+          <label for="termen">Termen de livrare</label>
+          <select id="termen" onchange="actualizeazaTot()">
+            <option value="în 24–48 de ore">Standard (24–48 de ore)</option>
+            <option value="în aceeași zi (urgent)">Urgent (în aceeași zi)</option>
+            <option value="în 3–4 zile lucrătoare">Fără grabă (3–4 zile)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="semnatura">Numele tău / Semnătură</label>
+          <input type="text" id="semnatura" placeholder="ex. Daniel" oninput="actualizeazaTot()" />
+        </div>
+
+        <div>
+          <label for="reducere-lei">Reducere / ajustare (lei, opțional)</label>
+          <input type="number" id="reducere-lei" value="0" min="0" step="1" oninput="actualizeazaTot()" />
+          <span class="ajutor-mic">Se scade din prețul variantei alese dacă vrei să faci o mică reducere.</span>
+        </div>
+
+        <div>
+          <label for="nota-client">Notă scurtă în ofertă (opțional)</label>
+          <input type="text" id="nota-client" placeholder="ex. Materialul se trimite prin link/arhivă" oninput="actualizeazaTot()" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6" />
+          <path d="M8 13h8" />
+          <path d="M8 17h5" />
+        </svg>
+        2. Alege varianta de ofertă (clic pe card)
+      </h2>
+      <div class="grid-3">
+        <div class="pachet" id="card-prob" onclick="alegePachet('prob')">
+          <div class="titlu-p">Pachet Probă / Start (-20%)</div>
+          <div class="pret-p" id="pret-prob">60 lei</div>
+          <div class="desc-p">Pentru prima colaborare sau testarea calității livrării.</div>
+        </div>
+
+        <div class="pachet activ" id="card-std" onclick="alegePachet('std')">
+          <div class="titlu-p">Pachet Standard</div>
+          <div class="pret-p" id="pret-std">75 lei</div>
+          <div class="desc-p">Livrare completă, verificată și formatată curat.</div>
+        </div>
+
+        <div class="pachet" id="card-urg" onclick="alegePachet('urg')">
+          <div class="titlu-p">Pachet Prioritar (+30%)</div>
+          <div class="pret-p" id="pret-urg">98 lei</div>
+          <div class="desc-p">Livrare prioritară + structurare pe capitole / rezumat inclus.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        3. Mesaj gata de trimis clientului
+      </h2>
+      <textarea id="mesaj-final"></textarea>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" onclick="copiazaMesaj()">Copiază oferta</button>
+        <button type="button" class="btn-secondary" onclick="reseteazaSetari()">Resetează setările</button>
+      </div>
+
+      <p class="nota" id="status-msg">Tema și tarifele introduse se salvează automat în browser.</p>
+    </section>
+
+    <!-- POLITICA DE CONFIDENȚIALITATE -->
+    <section class="card confidentialitate-card" aria-label="Politica de confidențialitate">
+      <h2>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        Politica de confidențialitate
+      </h2>
+      <ul class="confidentialitate-lista">
+        <li><strong>Folosirea materialelor:</strong> fișierele audio/video, documentele, textele, listele sau evidențele transmise sunt utilizate exclusiv pentru redactarea, organizarea sau transcrierea lucrării solicitate.</li>
+        <li><strong>Fără transmitere către terți:</strong> conținutul primit nu se vinde, nu se publică și nu se divulgă altor persoane sau entități.</li>
+        <li><strong>Păstrare și ștergere:</strong> materialele de lucru se păstrează doar pe durata necesară finalizării și eventualelor mici ajustări, urmând să fie eliminate la solicitarea clientului.</li>
+        <li><strong>Date salvate local:</strong> setările tale (tema de culoare, tarifele, semnătura și preferințele din formular) se păstrează doar în browserul tău (<code>localStorage</code>), fără a fi trimise către un server extern.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "generator_oferte_servicii_v7";
+    let pachetAles = "std";
+    let temaCurenta = "atelier";
+
+    const CONFIG_SERVICII = {
+      transcriere: {
+        labelCant: "Durată audio / video (minute)",
+        labelTarif: "Tarif standard (lei / minut)",
+        defaultCant: 30,
+        defaultTarif: 2.5,
+        unitateText: "minute audio/video",
+        livrabil: "textul transcris integral, corectat gramatical, fără repetiții inutile și structurat pe paragrafe clare (format Word / Google Docs / PDF).",
+        estimare: (cant) => {
+          const minOre = ((cant * 3) / 60).toFixed(1).replace(".", ",");
+          const maxOre = ((cant * 5) / 60).toFixed(1).replace(".", ",");
+          return `Estimare orientativă de lucru: ~${minOre}–${maxOre} ore (în funcție de claritatea audio).`;
+        }
+      },
+      documente: {
+        labelCant: "Număr pagini / fișiere",
+        labelTarif: "Tarif standard (lei / pagină)",
+        defaultCant: 10,
+        defaultTarif: 8,
+        unitateText: "pagini / fișiere",
+        livrabil: "documentele/tabelele puse pe curat, aliniate, verificate și gata de printat sau trimis mai departe.",
+        estimare: (cant) => `Estimare orientativă de lucru: ~${Math.max(1, Math.ceil(cant * 0.25))}–${Math.max(2, Math.ceil(cant * 0.5))} ore de aranjare și verificare.`
+      },
+      texte: {
+        labelCant: "Număr texte / descrieri",
+        labelTarif: "Tarif standard (lei / text)",
+        defaultCant: 5,
+        defaultTarif: 20,
+        unitateText: "texte / descrieri",
+        livrabil: "texte clare, convingătoare și bine structurate, adaptate publicului tău țintă.",
+        estimare: (cant) => `Estimare orientativă de lucru: ~${Math.max(1, Math.ceil(cant * 0.4))}–${Math.max(2, Math.ceil(cant * 0.75))} ore de redactare și ajustare.`
+      },
+      admin: {
+        labelCant: "Ore estimate de lucru",
+        labelTarif: "Tarif standard (lei / oră)",
+        defaultCant: 3,
+        defaultTarif: 35,
+        unitateText: "ore de lucru",
+        livrabil: "evidența și datele introduse, verificate și organizate curat în tabelul sau formatul solicitat.",
+        estimare: (cant) => `Volum calculat pe baza a ${cant} ${cant === 1 ? "oră estimată" : "ore estimate"} de operare și verificare.`
+      }
+    };
+
+    function schimbaTema(tema, salveaza = true) {
+      temaCurenta = ["atelier", "smarald", "ambra"].includes(tema) ? tema : "atelier";
+      if (temaCurenta === "atelier") {
+        document.body.removeAttribute("data-tema");
+      } else {
+        document.body.setAttribute("data-tema", temaCurenta);
+      }
+      ["atelier", "smarald", "ambra"].forEach((id) => {
+        document.getElementById("tema-" + id).classList.toggle("activa", id === temaCurenta);
+      });
+      if (salveaza) salveazaStare();
+    }
+
+    function salveazaStare() {
+      try {
+        const stare = {
+          tema: temaCurenta,
+          serviciu: document.getElementById("tip-serviciu").value,
+          cantitate: document.getElementById("cantitate").value,
+          tarif: document.getElementById("tarif-baza").value,
+          semnatura: document.getElementById("semnatura").value,
+          reducere: document.getElementById("reducere-lei").value,
+          nota: document.getElementById("nota-client").value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stare));
+      } catch (e) {}
+    }
+
+    function incarcaStare() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.tema) schimbaTema(s.tema, false);
+        if (s.serviciu && CONFIG_SERVICII[s.serviciu]) {
+          document.getElementById("tip-serviciu").value = s.serviciu;
+          aplicaEticheteServiciu(s.serviciu, false);
+        }
+        if (s.cantitate) document.getElementById("cantitate").value = s.cantitate;
+        if (s.tarif) document.getElementById("tarif-baza").value = s.tarif;
+        if (s.semnatura) document.getElementById("semnatura").value = s.semnatura;
+        if (typeof s.reducere !== "undefined") document.getElementById("reducere-lei").value = s.reducere;
+        if (typeof s.nota !== "undefined") document.getElementById("nota-client").value = s.nota;
+      } catch (e) {}
+    }
+
+    function aplicaEticheteServiciu(tip, resetValori) {
+      const cfg = CONFIG_SERVICII[tip];
+      document.getElementById("label-cantitate").textContent = cfg.labelCant;
+      document.getElementById("label-tarif").textContent = cfg.labelTarif;
+      if (resetValori) {
+        document.getElementById("cantitate").value = cfg.defaultCant;
+        document.getElementById("tarif-baza").value = cfg.defaultTarif;
+      }
+    }
+
+    function schimbaServiciu() {
+      const tip = document.getElementById("tip-serviciu").value;
+      aplicaEticheteServiciu(tip, true);
+      actualizeazaTot();
+    }
+
+    function alegePachet(tip) {
+      pachetAles = tip;
+      ["prob", "std", "urg"].forEach((id) => {
+        document.getElementById("card-" + id).classList.toggle("activ", id === tip);
+      });
+      actualizeazaTot();
+    }
+
+    function actualizeazaButoaneDistribuire(textMesaj) {
+      const encodedText = encodeURIComponent(textMesaj);
+      const subiect = encodeURIComponent("Ofertă servicii de birou / redactare");
+      document.getElementById("link-whatsapp").href = `https://wa.me/?text=${encodedText}`;
+      document.getElementById("link-email").href = `mailto:?subject=${subiect}&body=${encodedText}`;
+
+      const urlCurent = window.location.href;
+      const esteHttp = urlCurent.startsWith("http://") || urlCurent.startsWith("https://");
+      const fbLink = document.getElementById("link-facebook");
+      if (esteHttp) {
+        fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(urlCurent)}`;
+      } else {
+        fbLink.href = "#";
+      }
+    }
+
+    function verificaLinkPublic(event, retea) {
+      const urlCurent = window.location.href;
+      const esteHttp = urlCurent.startsWith("http://") || urlCurent.startsWith("https://");
+      if (!esteHttp) {
+        event.preventDefault();
+        document.getElementById("status-msg").textContent =
+          `Distribuirea pe ${retea} funcționează după ce pui pagina pe un link online (http/https). Pentru mesaje directe poți folosi WhatsApp, E-mail sau Copiază oferta.`;
+        return false;
+      }
+      return true;
+    }
+
+    function actualizeazaTot() {
+      const tip = document.getElementById("tip-serviciu").value;
+      const cfg = CONFIG_SERVICII[tip];
+      const cant = Math.max(1, parseFloat(document.getElementById("cantitate").value) || 1);
+      const tarif = Math.max(0.1, parseFloat(document.getElementById("tarif-baza").value) || 0.1);
+      const client = document.getElementById("nume-client").value.trim();
+      const termen = document.getElementById("termen").value;
+      const semnatura = document.getElementById("semnatura").value.trim();
+      const reducere = Math.max(0, parseFloat(document.getElementById("reducere-lei").value) || 0);
+      const notaClient = document.getElementById("nota-client").value.trim();
+
+      document.getElementById("estimare-timp").textContent = cfg.estimare(cant);
+
+      const baza = cant * tarif;
+      const pretProb = Math.max(1, Math.round(baza * 0.8));
+      const pretStd = Math.max(1, Math.round(baza));
+      const pretUrg = Math.max(1, Math.round(baza * 1.3));
+
+      document.getElementById("pret-prob").textContent = `${pretProb} lei`;
+      document.getElementById("pret-std").textContent = `${pretStd} lei`;
+      document.getElementById("pret-urg").textContent = `${pretUrg} lei`;
+
+      let pretBrut = pretStd;
+      let notaPachet = "Pachet Standard";
+      if (pachetAles === "prob") {
+        pretBrut = pretProb;
+        notaPachet = "Pachet de Probă (tarif redus pentru prima colaborare)";
+      } else if (pachetAles === "urg") {
+        pretBrut = pretUrg;
+        notaPachet = "Pachet Prioritar (livrare rapidă + structurare suplimentară)";
+      }
+
+      const reducereAplicata = Math.min(reducere, Math.max(0, pretBrut - 1));
+      const pretFinal = Math.max(1, Math.round(pretBrut - reducereAplicata));
+
+      const salut = client ? `Bună ziua, ${client},` : "Bună ziua,";
+      const finalSemnatura = semnatura ? `\nCu respect,\n${semnatura}` : "\nCu respect,";
+      const linieReducere = reducereAplicata > 0 ? `\n• Ajustare / reducere: -${Math.round(reducereAplicata)} lei` : "";
+      const linieNota = notaClient ? `\n• Observații: ${notaClient}` : "";
+
+      const text =
+`${salut}
+
+Vă trimit oferta pentru lucrarea discutată (${cant} ${cfg.unitateText}):
+
+• Ce primiți: ${cfg.livrabil}
+• Variantă aleasă: ${notaPachet}
+• Termen de livrare: ${termen}${linieReducere}
+• Cost total: ${pretFinal} lei${linieNota}
+
+Dacă este în regulă pentru dumneavoastră, putem începe imediat — îmi trimiteți materialele și revin cu livrarea la termenul stabilit.
+${finalSemnatura}`;
+
+      document.getElementById("mesaj-final").value = text;
+      actualizeazaButoaneDistribuire(text);
+      salveazaStare();
+    }
+
+    function copiazaText(text, mesajSucces) {
+      const status = document.getElementById("status-msg");
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          status.textContent = mesajSucces;
+        }).catch(() => {
+          status.textContent = "Selectează textul și apasă Ctrl + C.";
+        });
+      }
+    }
+
+    function copiazaMesaj() {
+      const textarea = document.getElementById("mesaj-final");
+      copiazaText(textarea.value, "Oferta a fost copiată în clipboard — o poți lipi direct în mesaj.");
+    }
+
+    function copiazaRezumat() {
+      const prob = document.getElementById("pret-prob").textContent;
+      const std = document.getElementById("pret-std").textContent;
+      const urg = document.getElementById("pret-urg").textContent;
+      const termen = document.getElementById("termen").value;
+      const rezumat = `Variante ofertă (${termen}): Probă / Start: ${prob} | Standard: ${std} | Prioritar: ${urg}`;
+      copiazaText(rezumat, "Rezumatul scurt al prețurilor a fost copiat în clipboard.");
+    }
+
+    function copiazaLinkPagina() {
+      const urlCurent = window.location.href;
+      if (urlCurent.startsWith("http://") || urlCurent.startsWith("https://")) {
+        copiazaText(urlCurent, "Linkul paginii a fost copiat în clipboard.");
+      } else {
+        document.getElementById("status-msg").textContent =
+          "Pagina este deschisă local de pe calculator; după publicarea pe web, acest buton va copia linkul public al paginii.";
+      }
+    }
+
+    function reseteazaSetari() {
+      localStorage.removeItem(STORAGE_KEY);
+      schimbaTema("atelier", false);
+      document.getElementById("tip-serviciu").value = "transcriere";
+      document.getElementById("nume-client").value = "";
+      document.getElementById("semnatura").value = "";
+      document.getElementById("reducere-lei").value = "0";
+      document.getElementById("nota-client").value = "";
+      aplicaEticheteServiciu("transcriere", true);
+      alegePachet("std");
+      document.getElementById("status-msg").textContent = "Setările, reducerea și tema au fost resetate.";
+    }
+
+    incarcaStare();
+    actualizeazaTot();
+  </script>
+</body>
+</html>
