@@ -438,6 +438,20 @@
     .confidentialitate-lista strong {
       color: var(--ink);
     }
+.srv-thumb {
+  width: 28px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.srv-titlu-cu-thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
   </style>
 </head>
 <body>
@@ -511,14 +525,21 @@
       <p class="descriere-text">
         Aici găsești servicii clare de birou, redactare și evidență: punere pe curat de documente și tabele, scriere și aranjare de texte/anunțuri, ținere și organizare de evidențe/date, precum și transcriere audio/video. Poți alege între 3 variante de ofertă — <strong>Probă / Start</strong> (pentru prima colaborare), <strong>Standard</strong> (livrare completă și verificată) și <strong>Prioritar</strong> (livrare rapidă + structurare suplimentară) — și copiezi sau distribui imediat mesajul complet.
       </p>
-
-      <div class="oferte-rezumat">
+    <div class="oferte-rezumat">
         <div class="mini-oferta">
-          <strong>1. Documente & Evidență</strong>
+          <strong class="srv-titlu-cu-thumb">
+            <img class="srv-thumb" src="Meta_AI_mic_imprimanta_28x40_20261211_170900.png" alt="" aria-hidden="true">
+            <img class="srv-thumb" src="Meta_AI_mic_tabel_registru_28x40_20261211_170911.png" alt="" aria-hidden="true">
+            <span>1. Documente & Evidență</span>
+          </strong>
           <span>Punere pe curat acte, liste și tabele, organizare și verificare date.</span>
         </div>
         <div class="mini-oferta">
-          <strong>2. Redactare & Servicii de Text</strong>
+          <strong class="srv-titlu-cu-thumb">
+            <img class="srv-thumb" src="Meta_AI_mic_creion_caiet_28x40_20261211_170905.png" alt="" aria-hidden="true">
+            <img class="srv-thumb" src="Meta_AI_mic_casca_microfon_28x40_20261211_170916.png" alt="" aria-hidden="true">
+            <span>2. Redactare & Servicii de Text</span>
+          </strong>
           <span>Texte clare, descrieri/anunțuri ordonate și transcrieri audio/video curate.</span>
         </div>
         <div class="mini-oferta">
@@ -526,8 +547,7 @@
           <span>Probă / Start (-20%), Standard și Prioritar (+30%), cu preț pe loc.</span>
         </div>
       </div>
-    </section>
-
+    </section>  
     <section class="card">
       <h2>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
